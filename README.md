@@ -1,36 +1,88 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# testing-next16
 
-## Getting Started
+Next.js 16 と Prisma を使ったブログアプリケーションです。
 
-First, run the development server:
+## 技術スタック
+
+- **Framework**: Next.js 16 (App Router)
+- **Database**: SQLite (Prisma ORM 7)
+- **Styling**: Tailwind CSS v4
+- **Linting/Formatting**: ESLint, Biome
+- **Package Manager**: Bun
+
+## セットアップ
+
+### 1. 依存関係のインストール
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
+bun install
+```
+
+### 2. データベースのマイグレーション
+
+```bash
+bunx prisma migrate dev
+```
+
+### 3. 初期データの投入（任意）
+
+```bash
+bunx prisma db seed
+```
+
+## 開発
+
+開発サーバーを起動します。
+
+```bash
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+[http://localhost:3000](http://localhost:3000) でアプリケーションを確認できます。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## ビルド
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+bun run build
+```
+
+ビルド時には自動的に `prisma generate` が実行され、Prisma Client が生成されます。
+
+## 利用可能なスクリプト
+
+| コマンド | 説明 |
+|----------|------|
+| `bun dev` | 開発サーバーを起動 |
+| `bun run build` | 本番用ビルド |
+| `bun start` | 本番サーバーを起動 |
+| `bun run lint` | ESLint を実行 |
+| `bun run format` | Biome でフォーマット |
+| `bun run check` | Biome でチェック |
+| `bunx prisma migrate dev` | マイグレーションを適用 |
+| `bunx prisma db seed` | シードデータを投入 |
+
+## プロジェクト構成
+
+```
+├── app/              # Next.js App Router
+│   ├── posts/        # ブログ記事一覧
+│   └── ...
+├── lib/              # ユーティリティ
+│   └── prisma.ts     # Prisma Client シングルトン
+├── prisma/
+│   ├── schema.prisma # スキーマ定義
+│   ├── migrations/   # マイグレーション
+│   ├── seed.ts       # シードスクリプト
+│   └── generated/    # 生成された Prisma Client（gitignore）
+└── ...
+```
+
+## データベース
+
+- **モデル**: Post (id, title, body)
+- **初期データ**: シードで10件の記事を投入可能
 
 ## Learn More
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Next.js Documentation](https://nextjs.org/docs)
+- [Prisma Documentation](https://www.prisma.io/docs)
