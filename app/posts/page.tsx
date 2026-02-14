@@ -5,7 +5,9 @@ import { prisma } from "@/lib/prisma";
 async function getPosts() {
   "use cache";
   cacheLife("minutes");
-  const posts = await prisma.post.findMany();
+  const posts = await prisma.post.findMany({
+    orderBy: { createdAt: "desc" },
+  });
   return posts;
 }
 
