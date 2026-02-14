@@ -39,13 +39,23 @@ export default function PostsPage() {
     <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
       <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-10 px-6 bg-white dark:bg-black sm:items-start sm:px-8">
         <div className="flex flex-col items-center text-center sm:items-start sm:text-left">
-          <header className="mb-16 flex flex-col ">
-            <h1 className="text-5xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50 mb-4">
-              ブログ
-            </h1>
-            <p className="text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-              考え、アイデア、そして物語
-            </p>
+          <header className="mb-16 flex w-full flex-col">
+            <div className="mb-4 flex w-full flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h1 className="text-5xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
+                  ブログ
+                </h1>
+                <p className="mt-2 text-lg leading-8 text-zinc-600 dark:text-zinc-400">
+                  考え、アイデア、そして物語
+                </p>
+              </div>
+              <Link
+                href="/posts/create"
+                className="flex h-12 w-fit items-center justify-center gap-2 rounded-full bg-foreground px-5 text-base font-medium text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc]"
+              >
+                新規投稿
+              </Link>
+            </div>
           </header>
 
           <PostsList />
