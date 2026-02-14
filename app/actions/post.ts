@@ -30,10 +30,10 @@ export async function createPost(
         body: body.trim(),
       },
     });
-
-    revalidatePath("/posts");
-    redirect("/posts");
   } catch {
     return { message: "投稿の作成に失敗しました" };
   }
+
+  revalidatePath("/posts");
+  redirect("/posts");
 }

@@ -9,7 +9,10 @@
     "lint": "eslint",
     "format": "biome format --write .",
     "check": "biome check --write .",
-    "biome:ci": "biome ci ."
+    "biome:ci": "biome ci .",
+    "db:migrate": "prisma migrate dev",
+    "db:reset": "prisma migrate reset",
+    "db:seed": "prisma db seed"
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",
@@ -38,5 +41,8 @@
   "trustedDependencies": [
     "sharp",
     "unrs-resolver"
-  ]
+  ],
+  "prisma": {
+    "seed": "bun run prisma/seed.ts"
+  }
 }
