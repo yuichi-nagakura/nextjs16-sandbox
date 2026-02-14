@@ -1,13 +1,13 @@
-# testing-next16
+# nextjs16-sandbox
 
-Next.js 16 と Prisma を使ったブログアプリケーションです。
+Next.js 16 のsandboxアプリです。
 
 ## 技術スタック
 
 - **Framework**: Next.js 16 (App Router)
 - **Database**: SQLite (Prisma ORM 7)
 - **Styling**: Tailwind CSS v4
-- **Linting/Formatting**: ESLint, Biome
+- **Linting/Formatting**: Biome
 - **Package Manager**: Bun
 
 ## セットアップ
