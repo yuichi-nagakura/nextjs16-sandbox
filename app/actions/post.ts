@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 
@@ -34,8 +34,8 @@ export async function createPost(
     return { message: "投稿の作成に失敗しました" };
   }
 
-  // キャッシュをクリア
-  revalidatePath("/posts");
+  // キャッシュを更新
+  updateTag("posts");
 
   // リダイレクト
   redirect("/posts");

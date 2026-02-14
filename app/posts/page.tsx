@@ -1,10 +1,12 @@
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 
 async function getPosts() {
   "use cache";
   cacheLife("minutes");
+  cacheTag("posts");
+
   const posts = await prisma.post.findMany({
     orderBy: { createdAt: "desc" },
   });
