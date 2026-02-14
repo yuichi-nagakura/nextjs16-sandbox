@@ -34,6 +34,9 @@ export async function createPost(
     return { message: "投稿の作成に失敗しました" };
   }
 
+  // キャッシュをクリア
   revalidatePath("/posts");
+
+  // リダイレクト
   redirect("/posts");
 }
